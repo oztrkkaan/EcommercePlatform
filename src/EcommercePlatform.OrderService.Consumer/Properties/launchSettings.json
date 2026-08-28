@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "EcommercePlatform.OrderService.Consumer": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}

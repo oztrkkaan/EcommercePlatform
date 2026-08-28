@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EcommercePlatform.Contracts/EcommercePlatform.Contracts.csproj" />
+    <Project Path="src/EcommercePlatform.NotificationService.Api/EcommercePlatform.NotificationService.Api.csproj" Id="f7fe0840-6041-4433-aa7d-cbe249d37370" />
+    <Project Path="src/EcommercePlatform.NotificationService.Application/EcommercePlatform.NotificationService.Application.csproj" Id="41166df3-3dfb-4de8-8886-0cb1110bf7ae" />
+    <Project Path="src/EcommercePlatform.NotificationService.Consumer/EcommercePlatform.NotificationService.Consumer.csproj" />
+    <Project Path="src/EcommercePlatform.NotificationService.Domain/EcommercePlatform.NotificationService.Domain.csproj" />
+    <Project Path="src/EcommercePlatform.NotificationService.Infrastructure/EcommercePlatform.NotificationService.Infrastructure.csproj" />
+    <Project Path="src/EcommercePlatform.OrderService.Api/EcommercePlatform.OrderService.Api.csproj" />
+    <Project Path="src/EcommercePlatform.OrderService.Application/EcommercePlatform.OrderService.Application.csproj" />
+    <Project Path="src/EcommercePlatform.OrderService.Consumer/EcommercePlatform.OrderService.Consumer.csproj" />
+    <Project Path="src/EcommercePlatform.OrderService.Domain/EcommercePlatform.OrderService.Domain.csproj" />
+    <Project Path="src/EcommercePlatform.OrderService.Infrastructure/EcommercePlatform.OrderService.Infrastructure.csproj" />
+    <Project Path="src/EcommercePlatform.StockService.Api/EcommercePlatform.StockService.Api.csproj" />
+    <Project Path="src/EcommercePlatform.StockService.Application/EcommercePlatform.StockService.Application.csproj" />
+    <Project Path="src/EcommercePlatform.StockService.Consumer/EcommercePlatform.StockService.Consumer.csproj" />
+    <Project Path="src/EcommercePlatform.StockService.Domain/EcommercePlatform.StockService.Domain.csproj" />
+    <Project Path="src/EcommercePlatform.StockService.Infrastructure/EcommercePlatform.StockService.Infrastructure.csproj" />
+  </Folder>
+</Solution>
