@@ -21,13 +21,15 @@ public record OrderItemMessage
     public Guid OrderItemId { get; init; }
     public Guid ProductId { get; init; }
     public int Quantity { get; init; }
+    public Guid IdempotencyKey { get; init; }
 
     protected OrderItemMessage() { }
 
-    public OrderItemMessage(Guid orderItemId, Guid productId, int quantity)
+    public OrderItemMessage(Guid orderItemId, Guid productId, int quantity, Guid idempotencyKey)
     {
         OrderItemId = orderItemId;
         ProductId = productId;
         Quantity = quantity;
+        IdempotencyKey = idempotencyKey;
     }
 }

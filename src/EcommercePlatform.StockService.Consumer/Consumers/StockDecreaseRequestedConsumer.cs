@@ -34,6 +34,7 @@ public sealed class StockDecreaseRequestedConsumer : IConsumer<StockDecreaseRequ
             {
                 var result = await _stockServiceHttpClient.DecreaseStockAsync(
                     item.OrderItemId,
+                    item.IdempotencyKey,
                     item.ProductId,
                     item.Quantity,
                     context.CancellationToken);

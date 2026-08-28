@@ -41,7 +41,7 @@ public sealed class CreateOrderCommandHandler : IRequestHandler<CreateOrderComma
         await _orderRepository.SaveChangesAsync(cancellationToken);
 
         var items = order.Items
-            .Select(i => new OrderItemMessage(i.Id, i.ProductId, i.Quantity))
+            .Select(i => new OrderItemMessage(i.Id, i.ProductId, i.Quantity, order.IdempotencyKey))
             .ToList();
 
         var customerDto = new CustomerDto

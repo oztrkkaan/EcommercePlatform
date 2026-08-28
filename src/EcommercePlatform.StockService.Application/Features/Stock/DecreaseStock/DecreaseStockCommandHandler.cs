@@ -2,7 +2,6 @@ using EcommercePlatform.StockService.Domain.Entities.StockTransactions;
 using EcommercePlatform.StockService.Domain.Entities.Stocks.Exceptions;
 using EcommercePlatform.StockService.Domain.Interfaces.Repositories;
 using MediatR;
-using Microsoft.Extensions.Logging;
 
 namespace EcommercePlatform.StockService.Application.Features.Stock.DecreaseStock;
 
@@ -33,6 +32,7 @@ public sealed class DecreaseStockCommandHandler : IRequestHandler<DecreaseStockC
             //Tekrar kontrol edilmesine gerek kalmıyor.
 
             var transaction = new StockTransaction(
+                request.OrderItemId,
                 request.IdempotencyKey,
                 request.ProductId,
                 request.Quantity,

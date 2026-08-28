@@ -14,12 +14,13 @@ public sealed class StockServiceHttpClient
     }
 
     public async Task<StockDecreaseHttpResult> DecreaseStockAsync(
+        Guid orderItemId,
         Guid idempotencyKey,
         Guid productId,
         int quantity,
         CancellationToken cancellationToken = default)
     {
-        var body = new DecreaseStockHtttpRequest(idempotencyKey, productId, quantity);
+        var body = new DecreaseStockHtttpRequest(orderItemId, idempotencyKey, productId, quantity);
 
         var response = await _httpClient.PutAsJsonAsync(
             "api/stock/decrease",

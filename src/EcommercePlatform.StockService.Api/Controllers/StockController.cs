@@ -22,7 +22,7 @@ public class StockController : ControllerBase
         CancellationToken cancellationToken)
     {
         var result = await _mediator.Send(
-            new DecreaseStockCommand(request.IdempotencyKey, request.ProductId, request.Quantity),
+            new DecreaseStockCommand(request.OrderItemId, request.IdempotencyKey, request.ProductId, request.Quantity),
             cancellationToken);
 
         return result.Status switch

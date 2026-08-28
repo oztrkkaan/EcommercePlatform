@@ -15,6 +15,9 @@ public sealed class StockTransactionConfiguration : IEntityTypeConfiguration<Sto
         builder.Property(t => t.Id)
             .ValueGeneratedNever();
 
+        builder.Property(t => t.OrderItemId)
+            .IsRequired();
+
         builder.Property(t => t.IdempotencyKey)
             .IsRequired();
 
