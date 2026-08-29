@@ -1,9 +1,12 @@
-﻿using EcommercePlatform.StockService.Domain.Entities.Stocks.Exceptions;
+﻿using EcommercePlatform.StockService.Domain.Entities.StockTransactions;
+using EcommercePlatform.StockService.Domain.Entities.Stocks.Exceptions;
 
 namespace EcommercePlatform.StockService.Domain.Entities.Stocks;
 
 public class Stock
 {
+    private readonly List<StockTransaction> _transactions = new();
+
     public Stock(Guid productId, int quantity)
     {
         SetProductId(productId);
@@ -19,6 +22,19 @@ public class Stock
     public Guid ProductId { get; private set; }
 
     public int Quantity { get; private set; }
+
+    public IReadOnlyCollection<StockTransaction> Transactions => _transactions.AsReadOnly();
+
+    public void AddTransaction(StockTransaction transaction)
+    {
+        if (transaction.StockId != Id)
+        {
+            throw new ArgumentException(
+                "The transaction's stock ID does not match the stock's ID.",
+                nameof(transaction));
+        }
+        _transactions.Add(transaction);
+    }
 
     private void SetProductId(Guid productId)
     {

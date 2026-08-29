@@ -126,6 +126,8 @@ Paylaşılan event sözleşmeleri:
   - `OrderService`: `Orders` tablosunda `IdempotencyKey` üzerinde **unique index** ile aynı anahtarla birden fazla siparişin oluşması engellenir.
   - `StockService`: `StockTransactions` tablosunda `(IdempotencyKey, ProductId)` üzerinde index ile aynı stok düşürme işleminin tekrarı engellenir (`ExistsByIdempotencyKeyAsync`).
 - **Asenkron & gevşek bağlı iletişim:** Servisler birbirini doğrudan çağırmaz; RabbitMQ üzerinden event yayınlar/tüketir. Bu sayede servisler bağımsız ölçeklenebilir ve dayanıklıdır.
+- **Optimistic Locking (İyimser Kilitleme):** `StockService`'te `Stocks` tablosu, eşzamanlı stok güncellemelerinde yarış koşullarını (race condition) önlemek için **optimistic concurrency** ile korunur. EF Core'da shadow bir `Version` property'si `.IsRowVersion()` ile PostgreSQL'in `xmin` sistem sütununa maplenir (`StockConfiguration`). Aynı stok kaydını eşzamanlı güncelleyen işlemlerden biri, kayıt arada değiştiğinde `DbUpdateConcurrencyException` alır; böylece stok tutarlılığı kilit (pessimistic lock) kullanmadan korunur.
+- **Merkezi hata yönetimi (Global Exception Handling):** `OrderService.Api`, `IExceptionHandler` implementasyonu olan `GlobalExceptionHandler` ile beslenen bir **exception middleware** kullanır (`AddExceptionHandler<GlobalExceptionHandler>()` + `AddProblemDetails()` + `app.UseExceptionHandler()`). Yakalanmayan tüm hatalar loglanır ve RFC 9110 uyumlu **ProblemDetails** formatında `500` yanıtına dönüştürülür; hata detayları yalnızca `Development` ortamında döner.
 - **CQRS:** Uygulama katmanında Command/Handler ayrımı MediatR ile sağlanır.
 - **Katmanlı bağımsızlık:** Domain katmanı framework bağımsızdır; test edilebilirlik ve sürdürülebilirlik yüksektir.
 
@@ -231,45 +233,30 @@ docker compose up -d postgres
 
 ```powershell
 # Migration oluştur
-dotnet ef migrations add UpdateSchema `
-  --project src/EcommercePlatform.OrderService.Infrastructure `
-  --startup-project src/EcommercePlatform.OrderService.Api `
-  --output-dir Persistence/Migrations
+dotnet ef migrations add UpdateSchema --project src/EcommercePlatform.OrderService.Infrastructure --startup-project src/EcommercePlatform.OrderService.Api --output-dir Persistence/Migrations
 
 # Database update
-dotnet ef database update `
-  --project src/EcommercePlatform.OrderService.Infrastructure `
-  --startup-project src/EcommercePlatform.OrderService.Api
+dotnet ef database update --project src/EcommercePlatform.OrderService.Infrastructure --startup-project src/EcommercePlatform.OrderService.Api
 ```
 
 ### 4. StockService — Migration oluştur & veritabanını güncelle
 
 ```powershell
 # Migration oluştur
-dotnet ef migrations add UpdateSchema `
-  --project src/EcommercePlatform.StockService.Infrastructure `
-  --startup-project src/EcommercePlatform.StockService.Api `
-  --output-dir Persistence/Migrations
+dotnet ef migrations add UpdateSchema --project src/EcommercePlatform.StockService.Infrastructure --startup-project src/EcommercePlatform.StockService.Api --output-dir Persistence/Migrations
 
 # Database update
-dotnet ef database update `
-  --project src/EcommercePlatform.StockService.Infrastructure `
-  --startup-project src/EcommercePlatform.StockService.Api
+dotnet ef database update --project src/EcommercePlatform.StockService.Infrastructure --startup-project src/EcommercePlatform.StockService.Api
 ```
 
 ### 5. NotificationService — Migration oluştur & veritabanını güncelle
 
 ```powershell
 # Migration oluştur
-dotnet ef migrations add UpdateSchema `
-  --project src/EcommercePlatform.NotificationService.Infrastructure `
-  --startup-project src/EcommercePlatform.NotificationService.Api `
-  --output-dir Persistence/Migrations
+dotnet ef migrations add UpdateSchema --project src/EcommercePlatform.NotificationService.Infrastructure --startup-project src/EcommercePlatform.NotificationService.Api --output-dir Persistence/Migrations
 
 # Database update
-dotnet ef database update `
-  --project src/EcommercePlatform.NotificationService.Infrastructure `
-  --startup-project src/EcommercePlatform.NotificationService.Api
+dotnet ef database update --project src/EcommercePlatform.NotificationService.Infrastructure --startup-project src/EcommercePlatform.NotificationService.Api
 ```
 
 ### 6. Tüm servisleri başlat
@@ -278,8 +265,6 @@ dotnet ef database update `
 # Image'ları build edip tüm servisleri (API, Consumer, RabbitMQ, Postgres) başlat
 docker compose up --build -d
 ```
-
-> Daha ayrıntılı Docker & migration komutları için [`DOCKER_GUIDE.md`](./DOCKER_GUIDE.md) dosyasına bakabilirsiniz.
 
 ---
 

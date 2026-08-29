@@ -1,8 +1,11 @@
+using EcommercePlatform.StockService.Domain.Entities.Stocks;
+
 namespace EcommercePlatform.StockService.Domain.Entities.StockTransactions;
 
 public class StockTransaction
 {
     public StockTransaction(
+        Guid stockId,
         Guid orderItemId,
         Guid idempotencyKey,
         Guid productId,
@@ -10,6 +13,7 @@ public class StockTransaction
         StockMovementType movementType)
     {
         Id = Guid.CreateVersion7();
+        StockId = stockId;
         OrderItemId = orderItemId;
         IdempotencyKey = idempotencyKey;
         ProductId = productId;
@@ -21,6 +25,10 @@ public class StockTransaction
     private StockTransaction() { }
 
     public Guid Id { get; private set; }
+
+    public Guid StockId { get; private set; }
+
+    public Stock Stock { get; private set; } = null!;
 
     public Guid OrderItemId { get; private set; }
 

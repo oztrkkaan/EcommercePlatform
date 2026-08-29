@@ -18,6 +18,14 @@ public sealed class StockTransactionConfiguration : IEntityTypeConfiguration<Sto
         builder.Property(t => t.OrderItemId)
             .IsRequired();
 
+        builder.Property(t => t.StockId)
+            .IsRequired();
+
+        builder.HasOne(t => t.Stock)
+            .WithMany(s => s.Transactions)
+            .HasForeignKey(t => t.StockId)
+            .OnDelete(DeleteBehavior.Cascade);
+
         builder.Property(t => t.IdempotencyKey)
             .IsRequired();
 
