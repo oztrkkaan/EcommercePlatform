@@ -1,3 +1,4 @@
+using EcommercePlatform.OrderService.Api;
 using EcommercePlatform.OrderService.Application;
 using EcommercePlatform.OrderService.Infrastructure;
 using EcommercePlatform.OrderService.Infrastructure.Persistence;
@@ -8,6 +9,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 
 builder.Services.AddMassTransit(x =>
 {
@@ -27,6 +31,8 @@ builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 app.MapOpenApi();
 
