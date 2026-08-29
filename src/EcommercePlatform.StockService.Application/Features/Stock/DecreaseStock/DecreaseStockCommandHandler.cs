@@ -23,10 +23,9 @@ public sealed class DecreaseStockCommandHandler : IRequestHandler<DecreaseStockC
         var stock = await _stockRepository.GetByProductIdAsync(request.ProductId, cancellationToken);
 
         if (stock is null) return new DecreaseStockResult(DecreaseStockStatus.InsufficientStock, "Stock record not found.");
-
         try
         {
-            stock.IncreaseReservedQuantity(request.Quantity);
+            stock.DecreaseQuantity(request.Quantity);
 
             //IdempotenctKey ve ProductId birlikte olacak şekilde Unique constraint index eklendi.
             //Tekrar kontrol edilmesine gerek kalmıyor.

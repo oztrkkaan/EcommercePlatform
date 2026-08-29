@@ -10,7 +10,6 @@ public class Stock
         SetQuantity(quantity);
 
         Id = Guid.CreateVersion7();
-        ReservedQuantity = 0;
     }
 
     private Stock() { }
@@ -20,10 +19,6 @@ public class Stock
     public Guid ProductId { get; private set; }
 
     public int Quantity { get; private set; }
-
-    public int ReservedQuantity { get; private set; }
-
-    public int AvailableQuantity => Quantity - ReservedQuantity;
 
     private void SetProductId(Guid productId)
     {
@@ -56,7 +51,7 @@ public class Stock
         Quantity += quantity;
     }
 
-    public void IncreaseReservedQuantity(int quantity)
+    public void DecreaseQuantity(int quantity)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
 
@@ -65,13 +60,13 @@ public class Stock
             throw new InsufficientStockException();
         }
 
-        ReservedQuantity += quantity;
+        Quantity -= quantity;
     }
 
     public bool HasAvailableQuantity(int quantity)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
 
-        return AvailableQuantity > quantity;
+        return Quantity >= quantity;
     }
 }
